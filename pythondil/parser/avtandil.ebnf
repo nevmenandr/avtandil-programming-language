@@ -285,9 +285,7 @@ interp_op: OP_INTERP IDENTIFIER
 // --- Тексты ---
 text_op: text_decl
 
-text_decl: IDENTIFIER TEXT_DELIM line_end
-           TEXT_TITLE STR_LITERAL line_end
-           text_decl_optional*
+text_decl: IDENTIFIER TEXT_DELIM line_end TEXT_TITLE STR_LITERAL line_end text_decl_optional*
 
 text_decl_optional: TEXT_SUBTITLE STR_LITERAL line_end
                   | TEXT_AUTHOR STR_LITERAL line_end
@@ -421,8 +419,7 @@ edges: ARRAY_OPEN edge+ ARRAY_CLOSE
 edge: ARRAY_OPEN element element ARRAY_CLOSE
 
 // --- Конечные автоматы ---
-automaton_decl: state_decl+ OP_AUTOMATON IDENTIFIER IDENTIFIER line_end
-                (transition line_end)*
+automaton_decl: state_decl+ OP_AUTOMATON IDENTIFIER IDENTIFIER line_end (transition line_end)*
 
 state_decl: IDENTIFIER state_mark line_end
 
